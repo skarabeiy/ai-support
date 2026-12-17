@@ -1,15 +1,13 @@
-package com.example.aisupport.service;
+package com.example.aisupport.utils;
 
 import com.example.aisupport.dto.DocumentChunk;
-import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Service
-public class ChunkingService {
+public class ChunkingUtilsOld {
 
-    public List<DocumentChunk> split(String text, int chunkSize, int overlap) {
+    public static List<DocumentChunk> split(String text, int chunkSize, int overlap) {
         validate(text, chunkSize, overlap);
 
         if (text.isEmpty()) {

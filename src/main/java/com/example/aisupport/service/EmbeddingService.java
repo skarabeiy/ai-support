@@ -27,6 +27,10 @@ public class EmbeddingService {
         vectorStore.add(documents);
     }
 
+    public List<Document> search(SearchRequest request) {
+        return vectorStore.similaritySearch(request);
+    }
+
     public void search(String title, SearchRequest request) {
         System.out.println("\n=== " + title);
         List<Document> results = vectorStore.similaritySearch(request);

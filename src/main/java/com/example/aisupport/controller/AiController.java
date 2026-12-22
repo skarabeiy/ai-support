@@ -1,9 +1,11 @@
 package com.example.aisupport.controller;
 
 import com.example.aisupport.dto.AiResponse;
+import com.example.aisupport.dto.BookingResponse;
 import com.example.aisupport.dto.ChatRequest;
 import com.example.aisupport.dto.RagResponse;
 import com.example.aisupport.service.AiService;
+import com.example.aisupport.service.BookingToolService;
 import com.example.aisupport.service.RagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ public class AiController {
 
     private final AiService aiService;
     private final RagService ragService;
+    private final BookingToolService bookingToolService;
 
     @PostMapping("/chat")
     public ResponseEntity<AiResponse> chat(@RequestBody ChatRequest request) {
@@ -28,5 +31,11 @@ public class AiController {
     public ResponseEntity<RagResponse> answer(@RequestBody ChatRequest request) {
 
         return ResponseEntity.ok(ragService.answer(request));
+    }
+
+    @PostMapping("/assistant")
+    public ResponseEntity<BookingResponse> assistant(@RequestBody ChatRequest request) {
+
+        return ResponseEntity.ok(bookingToolService.assistant(request));
     }
 }

@@ -1,4 +1,7 @@
 package com.example.aisupport.dto;
 
-public record ChatRequest(String sessionId, String message) {
+import lombok.Builder;
+
+@Builder
+public record ChatRequest(String sessionId, String message, String userId) {
 }

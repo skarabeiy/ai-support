@@ -8,6 +8,7 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -18,7 +19,8 @@ import java.util.Map;
 public class BookingToolService {
 
     private final ChatClient chatClient;
-    private final BookingTools bookingTools;
+//    private final BookingTools bookingTools;
+    private final ToolCallbackProvider toolCallbackProvider;
 
     public BookingResponse assistant(ChatRequest request) {
 
@@ -28,8 +30,9 @@ public class BookingToolService {
                         "Для вопросов о конкретных бронях используй инструменты. Не выдумывай данные." +
                         "Не предлагай действий, которых не можешь выполнить")
                 .user(request.message())
-                .tools(bookingTools)
-                .toolContext(Map.of("userId", request.userId()))
+                .tools(toolCallbackProvider)
+//                .tools(bookingTools)
+//                .toolContext(Map.of("userId", request.userId()))
                 .call()
                 .chatResponse();
 

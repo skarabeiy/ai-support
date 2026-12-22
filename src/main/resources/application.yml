@@ -28,3 +28,10 @@ spring:
           temperature: 0.2
       embedding:
         model: bge-m3:latest
+
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            polka:
+              url: http://localhost:8081

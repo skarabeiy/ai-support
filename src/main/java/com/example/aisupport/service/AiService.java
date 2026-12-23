@@ -4,6 +4,7 @@ import com.example.aisupport.dto.AiResponse;
 import com.example.aisupport.dto.ChatRequest;
 import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.stereotype.Service;
 
@@ -33,6 +34,7 @@ public class AiService {
         return chatClient.prompt()
                 .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
                 .advisors(SessionAdvisors.session(request.sessionId()))
+                .options(OllamaChatOptions.builder().disableThinking())
                 .system(SYSTEM_PROMPT)
                 .user(request.message())
                 .call()

@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
@@ -28,7 +29,9 @@ public class BookingToolService {
                 .advisors(SessionAdvisors.session(request.sessionId()))
                 .system("Ты ассистент сервиса проката «Полка». " +
                         "Для вопросов о конкретных бронях используй инструменты. Не выдумывай данные." +
-                        "Не предлагай действий, которых не можешь выполнить")
+                        "Не предлагай действий, которых не можешь выполнить" +
+                        "Если для вопроса нет подходящего инструмента, скажи, что не можешь на него ответить, и не придумывай ответ.")
+                .options(OllamaChatOptions.builder().disableThinking())
                 .user(request.message())
                 .tools(toolCallbackProvider)
 //                .tools(bookingTools)

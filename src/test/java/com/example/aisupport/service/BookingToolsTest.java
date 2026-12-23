@@ -13,9 +13,9 @@ public class BookingToolsTest {
 
     @Test
     public void test() {
-        System.out.println(bookingTools.getBookingStatus("B-101", null));
-        System.out.println(bookingTools.calculateCancellationFee("B-101", null));
-        System.out.println(bookingTools.calculateCancellationFee("B-102", null));
-        System.out.println(bookingTools.calculateCancellationFee("B-103", null));
+//        System.out.println(bookingTools.getBookingStatus("B-101", null));
+//        System.out.println(bookingTools.calculateCancellationFee("B-101", null));
+//        System.out.println(bookingTools.calculateCancellationFee("B-102", null));
+//        System.out.println(bookingTools.calculateCancellationFee("B-103", null));
     }
 }

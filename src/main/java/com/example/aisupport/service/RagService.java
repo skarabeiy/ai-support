@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.SearchRequest;
@@ -52,6 +53,7 @@ public class RagService {
         String answer = chatClient.prompt()
                 .advisors(qaAdvisor)
                 .advisors(SessionAdvisors.session(request.sessionId()))
+                .options(OllamaChatOptions.builder().disableThinking())
                 .user(request.message())
                 .call()
                 .content();

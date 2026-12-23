@@ -1,10 +1,8 @@
 package com.example.aisupport.controller;
 
-import com.example.aisupport.dto.AiResponse;
-import com.example.aisupport.dto.BookingResponse;
-import com.example.aisupport.dto.ChatRequest;
-import com.example.aisupport.dto.RagResponse;
+import com.example.aisupport.dto.*;
 import com.example.aisupport.service.AiService;
+import com.example.aisupport.service.AssistantService;
 import com.example.aisupport.service.BookingToolService;
 import com.example.aisupport.service.RagService;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +17,7 @@ public class AiController {
     private final AiService aiService;
     private final RagService ragService;
     private final BookingToolService bookingToolService;
+    private final AssistantService assistantService;
 
     @PostMapping("/chat")
     public ResponseEntity<AiResponse> chat(@RequestBody ChatRequest request) {
@@ -37,5 +36,11 @@ public class AiController {
     public ResponseEntity<BookingResponse> assistant(@RequestBody ChatRequest request) {
 
         return ResponseEntity.ok(bookingToolService.assistant(request));
+    }
+
+    @PostMapping("/assistant/route")
+    public ResponseEntity<AssistantResponse> assistantRoute(@RequestBody ChatRequest request) {
+
+        return ResponseEntity.ok(assistantService.handle(request));
     }
 }
